@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.DS_Store
+data/raw/
+data/reference/
+*.bed
+*.bim
+*.fam
+*.vcf.gz
+.claude/
