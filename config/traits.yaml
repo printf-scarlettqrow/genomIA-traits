@@ -1,0 +1,1378 @@
+# GWAS Catalog sources and curated D2C trait list.
+#
+# The release below is pinned to a dated GWAS Catalog FTP release so the build is
+# reproducible.  The association file is the "ontology-annotated full download";
+# positions are GRCh38 and every row keeps its PubMed ID.
+gwas_catalog:
+  release_date: "2026-11-02"
+  base_url: "https://ftp.ebi.ac.uk/pub/databases/gwas/releases/2026/11/02"
+  genome_build: "GRCh38"
+  license_url: "https://www.ebi.ac.uk/gwas/docs/faq"
+  files:
+    associations:
+      filename: "gwas-catalog-associations_ontology-annotated-full.zip"
+      kind: "zip"
+      inner_path: "gwas-catalog-download-associations-alt-full.tsv"
+      description: "Full ontology-annotated association download (GRCh38)."
+    studies:
+      filename: "gwas-catalog-download-studies-v1.0.3.1.tsv"
+      kind: "tsv"
+      description: "One row per study accession, with PubMed ID and sample description."
+    ancestries:
+      filename: "gwas-catalog-download-ancestries-v1.0.3.1.tsv"
+      kind: "tsv"
+      description: "Study-level ancestry breakdown used for sample size and ancestry labels."
+
+# ---------------------------------------------------------------------------
+# Curated traits
+# ---------------------------------------------------------------------------
+# efo_id       : canonical ontology term used by the current GWAS Catalog
+# label        : project-facing label
+# category     : coarse output category (appearance/behavior/metabolism/sensory/
+#                cognition/social/immune)
+# trait_group  : expansion group used by provenance/QC reporting
+# reliability_flag: high / medium / low / caution.  This is a curation judgement,
+#                not a statistical test.  "caution" means the published GWAS is
+#                underpowered and the SNP-level signal is not actionable.
+# source_labels: original GWAS Catalog MAPPED_TRAIT labels that belong to this trait
+# match_ids    : ontology IDs used for exact matching against MAPPED_TRAIT_URI.
+#                A trait may have more than one term when the Catalog uses closely
+#                related measurements (e.g. self-reported + measured).
+# legacy_ids   : deprecated EFO IDs encountered while verifying the seed list;
+#                recorded for provenance, not used as primary match IDs.
+# sub_traits   : requested sub-phenotypes that the Catalog collapses under the same
+#                ontology ID.  They are retained as provenance metadata, not as
+#                duplicate efo_id rows.
+# catalog_trait_patterns: optional case-insensitive regular expressions matched
+#                against the original Catalog DISEASE/TRAIT label.  When present,
+#                a row must match at least one pattern.  This narrows broad terms
+#                (diet, social interaction, etc.) to the intended consumer trait
+#                and removes disease-interaction rows that share the same ID.
+#                Patterns are part of the config, not the output schema.
+# allow_unknown_risk_allele: if true, Catalog rows encoded as "rs...-?" are kept
+#                with risk_allele=null and risk_allele_status="unknown".  Only the
+#                political-preference trait opts in currently.
+# effect_size_unit_default: beta, OR, or mixed.  "mixed" means the unit is inferred
+#                per row from the Catalog confidence-interval text and source label.
+#
+# Verification notes (OLS4, 2026-11-11):
+#   * EFO_0007822 (hair colour measurement), EFO_0004339 (body height),
+#     EFO_0003821 (migraine disorder), EFO_0003768 (nicotine dependence),
+#     EFO_0004191 (androgenetic alopecia), EFO_1000062 (lactose intolerance)
+#     are obsolete and have been replaced by current terms.
+#   * EFO_0005646, EFO_0006809, EFO_0005117, EFO_0004888 and EFO_0007532 are
+#     unrelated terms (ATC code, DPA measurement, CCL5, post-operative nausea,
+#     uterine cancer) and are deliberately not used.
+#   * Several traits have no current EFO term; the GWAS Catalog now annotates
+#     them with OBA, MONDO, GO or HP terms.  Those IDs are used verbatim.
+#
+# Expansion verification notes (2026-11-11):
+#   * All new IDs below were checked against OLS4 and the 2026-11-02 Catalog
+#     trait mappings.  No obsolete IDs are used.
+#   * Childhood intelligence has no separate current ontology term; the Catalog
+#     annotates the six "Intelligence (childhood)" rows with EFO_0004337.  It is
+#     therefore retained as a sub_trait of the existing intelligence trait.
+#   * Political ideology and all Swedish-twin-study dimensions are annotated
+#     with EFO_0004827.  They are grouped under one parent trait to avoid
+#     duplicate efo_id rows; the exact Catalog labels are preserved in
+#     source_labels and in the output catalog_trait column.
+#   * The brief listed "economic policy" and "foreign policy" as Swedish-study
+#     dimensions, but the 2026-11-02 Catalog labels are environmentalism,
+#     fairness, feminism/equality, immigration/crime and time.  We use the
+#     actual Catalog labels and do not invent missing terms.
+#   * "Smell sensitivity (malt, apple)" has no malt/apple-specific Catalog term;
+#     generic sensory perception of smell (GO_0007608) is used as a proxy.
+#   * "Double eyelids" has only two explicitly labelled rows; OBA_VT0002092
+#     (eye morphology trait) is the closest available term and is documented as
+#     a broad proxy.
+#
+# Non-disease expansion verification notes (2026-11-11):
+#   * This round adds only non-disease, consumer-interest traits.  Disease
+#     outcomes and disease-interaction rows are not added.  Where a broad
+#     ontology term also carries disease-interaction annotations, the trait
+#     uses catalog_trait_patterns to retain the intended non-disease labels.
+#   * All new primary IDs were checked against OLS4 on 2026-11-11: EFO_0010091,
+#     EFO_0010156, EFO_0010157, EFO_0010155, EFO_0008111, EFO_0008003,
+#     OBA_1000869, EFO_0007828, EFO_0009101, EFO_0005677, EFO_0004703,
+#     EFO_0004704, EFO_0004908, EFO_0004696, OBA_VT0003743, EFO_0007869 and
+#     EFO_0008393 are current, non-obsolete terms with the expected labels.
+#   * A new trait_group, reproductive_hormonal, is used for age at first birth,
+#     puberty timing, age at menarche, age at menopause, testosterone and SHBG.
+#   * Food-liking (EFO_0010155) has 953 known-allele rows but only one PubMed
+#     record in this release, so it is deliberately low reliability.
+#
+# CAUTION: political-preference GWAS are included for catalog completeness only.
+# Current findings are underpowered, effect sizes are tiny, and individual SNP
+# predictive power is near zero.  These traits are not actionable.  See
+# docs/trait_notes.md for the PMIDs and the scientific limitation.
+traits:
+  - efo_id: "EFO_0009764"
+    label: "Eye colour measurement"
+    category: "appearance"
+    reliability_flag: "high"
+    rationale: "Highly heritable pigmentation trait with direct consumer-genetics relevance and well-powered GWAS."
+    source_labels:
+      - "eye colour measurement"
+      - "eye color"
+    match_ids:
+      - "EFO_0009764"
+      - "EFO_0003949"
+    legacy_ids: []
+    effect_size_unit_default: "mixed"
+
+  - efo_id: "EFO_0003924"
+    label: "Hair colour"
+    category: "appearance"
+    reliability_flag: "high"
+    rationale: "Common visible pigmentation trait; the Catalog uses both hair color and strand-of-hair color annotations."
+    source_labels:
+      - "hair color"
+      - "strand of hair color"
+    match_ids:
+      - "EFO_0003924"
+      - "OBA_0002313"
+    legacy_ids:
+      - "EFO_0007822"
+    effect_size_unit_default: "mixed"
+
+  - efo_id: "OBA_VT0002095"
+    label: "Skin pigmentation"
+    category: "appearance"
+    reliability_flag: "high"
+    rationale: "Core pigmentation phenotype; no current EFO measurement term, so the OBA trait used by the Catalog is canonical."
+    source_labels:
+      - "skin pigmentation"
+    match_ids:
+      - "OBA_VT0002095"
+    legacy_ids: []
+    effect_size_unit_default: "mixed"
+
+  - efo_id: "EFO_0011015"
+    label: "Educational attainment"
+    category: "cognition"
+    reliability_flag: "high"
+    rationale: "Large, well-powered cognitive/behavioural proxy used in D2C-style trait panels."
+    source_labels:
+      - "educational attainment"
+      - "self reported educational attainment"
+    match_ids:
+      - "EFO_0011015"
+      - "EFO_0004784"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "OBA_VT0001253"
+    label: "Height"
+    category: "appearance"
+    reliability_flag: "high"
+    rationale: "Canonical polygenic anthropometric trait and a useful positive control for PGS construction."
+    source_labels:
+      - "body height"
+    match_ids:
+      - "OBA_VT0001253"
+    legacy_ids:
+      - "EFO_0004339"
+    effect_size_unit_default: "beta"
+
+  - efo_id: "EFO_0004340"
+    label: "Body mass index (BMI)"
+    category: "metabolism"
+    reliability_flag: "high"
+    rationale: "Metabolic/anthropometric trait with very large GWAS; useful for PGS benchmarking."
+    source_labels:
+      - "body mass index"
+    match_ids:
+      - "EFO_0004340"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "EFO_0004343"
+    label: "Waist-hip ratio"
+    category: "metabolism"
+    reliability_flag: "high"
+    rationale: "Body-fat distribution trait; both raw and BMI-adjusted versions are retained."
+    source_labels:
+      - "waist-hip ratio"
+      - "BMI-adjusted waist-hip ratio"
+    match_ids:
+      - "EFO_0004343"
+      - "EFO_0007788"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "EFO_0004330"
+    label: "Caffeine / coffee consumption"
+    category: "metabolism"
+    reliability_flag: "high"
+    rationale: "Common consumer behaviour with a well-known hepatic/neurological genetic architecture."
+    source_labels:
+      - "coffee consumption"
+      - "coffee consumption measurement"
+    match_ids:
+      - "EFO_0004330"
+      - "EFO_0006781"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "EFO_0004329"
+    label: "Alcohol consumption"
+    category: "metabolism"
+    reliability_flag: "high"
+    rationale: "Behavioural/metabolic exposure trait; includes drinking behaviour and longitudinal consumption measurements."
+    source_labels:
+      - "alcohol drinking"
+      - "alcohol consumption characteristic"
+      - "alcohol exposure measurement"
+      - "longitudinal alcohol consumption measurement"
+    match_ids:
+      - "EFO_0004329"
+      - "OBA_1000840"
+      - "EFO_0009113"
+      - "EFO_0007645"
+    legacy_ids: []
+    effect_size_unit_default: "mixed"
+
+  - efo_id: "MONDO_0008575"
+    label: "Nicotine dependence / smoking behaviour"
+    category: "behavior"
+    reliability_flag: "high"
+    rationale: "Smoking-related behaviour and dependence; includes status, initiation, cigarettes per day and pack-years."
+    source_labels:
+      - "nicotine dependence"
+      - "smoking behavior"
+      - "smoking status measurement"
+      - "cigarettes per day measurement"
+      - "pack-years measurement"
+      - "smoking initiation"
+    match_ids:
+      - "MONDO_0008575"
+      - "EFO_0004318"
+      - "EFO_0006527"
+      - "EFO_0006525"
+      - "EFO_0006526"
+      - "EFO_0005670"
+    legacy_ids:
+      - "EFO_0003768"
+    effect_size_unit_default: "mixed"
+
+  - efo_id: "EFO_0008328"
+    label: "Chronotype / morning-evening preference"
+    category: "behavior"
+    reliability_flag: "high"
+    rationale: "Circadian preference trait with strong consumer interest and replicated GWAS loci."
+    source_labels:
+      - "chronotype measurement"
+    match_ids:
+      - "EFO_0008328"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "OBA_2040171"
+    label: "Sleep duration"
+    category: "behavior"
+    reliability_flag: "high"
+    rationale: "Common sleep phenotype; the Catalog uses the OBA sleep-duration trait."
+    source_labels:
+      - "sleep duration trait"
+    match_ids:
+      - "OBA_2040171"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "MONDO_0005277"
+    label: "Migraine"
+    category: "sensory"
+    reliability_flag: "high"
+    rationale: "Common neurological/sensory trait included in the seed list; treated as a polygenic predisposition rather than a Mendelian disease."
+    source_labels:
+      - "migraine disorder"
+    match_ids:
+      - "MONDO_0005277"
+    legacy_ids:
+      - "EFO_0003821"
+    effect_size_unit_default: "OR"
+
+  - efo_id: "MONDO_0100345"
+    label: "Lactose intolerance / lactase persistence"
+    category: "metabolism"
+    reliability_flag: "medium"
+    rationale: "Classic dietary-metabolism trait.  The Catalog has no direct lactase-persistence GWAS annotation, so lactose tolerance test, lactose measurement and milk intake are included as phenotype proxies."
+    source_labels:
+      - "lactose intolerance"
+      - "lactose intolerance adult type"
+      - "lactose tolerance test"
+      - "lactose measurement"
+      - "milk amount"
+    match_ids:
+      - "MONDO_0100345"
+      - "MONDO_0006065"
+      - "EFO_0010557"
+      - "EFO_0010507"
+      - "OBA_VT0015043"
+    legacy_ids:
+      - "EFO_1000062"
+    effect_size_unit_default: "mixed"
+
+  - efo_id: "HP_0030790"
+    label: "Earwax type / cerumen type"
+    category: "sensory"
+    reliability_flag: "low"
+    rationale: "Classic Mendelian consumer trait (ABCC11), but the current Catalog has no direct cerumen-type annotation.  HP cerumen phenotypes are used as the closest ontology terms; zero associations are expected in this release."
+    source_labels:
+      - "Abnormal cerumen color"
+      - "Excessive cerumen"
+      - "Impacted cerumen"
+    match_ids:
+      - "HP_0030790"
+      - "HP_0030789"
+      - "HP_0030788"
+    legacy_ids: []
+    effect_size_unit_default: "mixed"
+
+  - efo_id: "GO_0050913"
+    label: "Bitter taste perception / PTC tasting"
+    category: "sensory"
+    reliability_flag: "medium"
+    rationale: "Classic sensory trait with a Mendelian TAS2R38 component and clear consumer-genetics relevance."
+    source_labels:
+      - "sensory perception of bitter taste"
+    match_ids:
+      - "GO_0050913"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "EFO_0003963"
+    label: "Freckling"
+    category: "appearance"
+    reliability_flag: "medium"
+    rationale: "Visible pigmentation trait closely related to eye/hair/skin colour and sun response."
+    source_labels:
+      - "freckles"
+    match_ids:
+      - "EFO_0003963"
+    legacy_ids: []
+    effect_size_unit_default: "mixed"
+
+  - efo_id: "EFO_0007825"
+    label: "Male pattern baldness / balding"
+    category: "appearance"
+    reliability_flag: "high"
+    rationale: "Common androgen-dependent appearance trait with strong consumer interest."
+    source_labels:
+      - "balding measurement"
+      - "androgenetic alopecia"
+      - "baldness, male pattern"
+    match_ids:
+      - "EFO_0007825"
+      - "MONDO_0005339"
+      - "MONDO_0800201"
+    legacy_ids:
+      - "EFO_0004191"
+    effect_size_unit_default: "mixed"
+
+  - efo_id: "EFO_0009902"
+    label: "Handedness"
+    category: "behavior"
+    reliability_flag: "medium"
+    rationale: "Behavioural laterality trait; useful for testing behavioural PGS in a D2C panel."
+    source_labels:
+      - "handedness"
+      - "functional laterality"
+    match_ids:
+      - "EFO_0009902"
+      - "EFO_0003889"
+    legacy_ids: []
+    effect_size_unit_default: "mixed"
+
+  - efo_id: "EFO_0007660"
+    label: "Neuroticism"
+    category: "behavior"
+    reliability_flag: "high"
+    rationale: "Well-studied personality/behavioural trait with large GWAS and consumer relevance."
+    source_labels:
+      - "neuroticism measurement"
+    match_ids:
+      - "EFO_0007660"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "EFO_0008579"
+    label: "Risk-taking behaviour"
+    category: "behavior"
+    reliability_flag: "medium"
+    rationale: "Behavioural trait relevant to consumer risk profiles; includes the Catalog's risk-taking annotations."
+    source_labels:
+      - "risk-taking behaviour"
+    match_ids:
+      - "EFO_0008579"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "EFO_0007865"
+    label: "Loneliness / social interaction"
+    category: "behavior"
+    reliability_flag: "low"
+    rationale: "Social/behavioural phenotype with emerging GWAS evidence and D2C relevance."
+    source_labels:
+      - "loneliness measurement"
+    match_ids:
+      - "EFO_0007865"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "EFO_0004337"
+    label: "Intelligence / cognitive performance"
+    category: "cognition"
+    reliability_flag: "high"
+    rationale: "Cognitive trait with large GWAS; the Catalog also annotates broader cognitive function measurements, including childhood intelligence."
+    source_labels:
+      - "intelligence"
+      - "Intelligence (childhood)"
+      - "cognitive function measurement"
+    match_ids:
+      - "EFO_0004337"
+      - "EFO_0008354"
+    legacy_ids: []
+    sub_traits:
+      - "Childhood intelligence"
+    effect_size_unit_default: "beta"
+
+  - efo_id: "EFO_0005690"
+    label: "Musical aptitude"
+    category: "cognition"
+    reliability_flag: "low"
+    rationale: "Sensory/cognitive aptitude trait in the seed list; currently no matching associations in this release."
+    source_labels:
+      - "musical aptitude"
+    match_ids:
+      - "EFO_0005690"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "OBA_1000968"
+    label: "Vitamin D levels"
+    category: "metabolism"
+    reliability_flag: "high"
+    rationale: "Common nutritional biomarker with large GWAS; includes 25-hydroxyvitamin D3 measurements."
+    source_labels:
+      - "amount of vitamin D"
+      - "25-hydroxyvitamin D3 measurement"
+    match_ids:
+      - "OBA_1000968"
+      - "EFO_0803357"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  # -------------------------------------------------------------------------
+  # Expansion round: Food & Nutrition
+  # -------------------------------------------------------------------------
+  - efo_id: "OBA_1000996"
+    label: "Vitamin A / retinol levels"
+    category: "metabolism"
+    trait_group: "food_nutrition"
+    reliability_flag: "medium"
+    rationale: "Nutritional biomarker; the Catalog uses the OBA retinol and vitamin-A amount terms. Only a small number of associations are available in this release."
+    source_labels:
+      - "amount of vitamin A"
+      - "amount of retinol"
+    match_ids:
+      - "OBA_1000996"
+      - "OBA_1000995"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "EFO_0004620"
+    label: "Vitamin B12 levels"
+    category: "metabolism"
+    trait_group: "food_nutrition"
+    reliability_flag: "high"
+    rationale: "Well-powered serum biomarker with replicated GWAS loci."
+    source_labels:
+      - "vitamin B12 measurement"
+    match_ids:
+      - "EFO_0004620"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "OBA_1000955"
+    label: "Vitamin E / tocopherol levels"
+    category: "metabolism"
+    trait_group: "food_nutrition"
+    reliability_flag: "low"
+    rationale: "Small and heterogeneous tocopherol/vitamin-E GWAS; retained as a nutritional biomarker but underpowered."
+    source_labels:
+      - "amount of Vitamin E"
+      - "tocopherol measurement"
+      - "alpha-tocopherol measurement"
+      - "gamma-tocopherol measurement"
+    match_ids:
+      - "OBA_1000955"
+      - "EFO_0004738"
+      - "EFO_0007898"
+      - "EFO_0007899"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "OBA_1001015"
+    label: "Folate / folic acid levels"
+    category: "metabolism"
+    trait_group: "food_nutrition"
+    reliability_flag: "medium"
+    rationale: "Serum/RBC folate and dietary folate intake are annotated with separate OBA/EFO terms; combined here as a nutritional biomarker."
+    source_labels:
+      - "amount of folic acid"
+      - "red blood cell folate amount"
+      - "folate intake measurement"
+    match_ids:
+      - "OBA_1001015"
+      - "OBA_2045373"
+      - "EFO_0800000"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "EFO_0004838"
+    label: "Calcium levels"
+    category: "metabolism"
+    trait_group: "food_nutrition"
+    reliability_flag: "high"
+    rationale: "Large serum-calcium GWAS with many replicated loci."
+    source_labels:
+      - "calcium measurement"
+    match_ids:
+      - "EFO_0004838"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "OBA_2050055"
+    label: "Iron status"
+    category: "metabolism"
+    trait_group: "food_nutrition"
+    reliability_flag: "high"
+    rationale: "Iron status is covered by serum iron, ferritin, transferrin saturation, TIBC and the composite iron-biomarker term."
+    source_labels:
+      - "serum iron amount"
+      - "iron amount"
+      - "iron biomarker measurement"
+      - "ferritin measurement"
+      - "total iron binding capacity"
+      - "transferrin saturation measurement"
+    match_ids:
+      - "OBA_2050055"
+      - "OBA_VT0001770"
+      - "EFO_0004461"
+      - "EFO_0004459"
+      - "EFO_0006334"
+      - "EFO_0006333"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "EFO_0004845"
+    label: "Magnesium levels"
+    category: "metabolism"
+    trait_group: "food_nutrition"
+    reliability_flag: "high"
+    rationale: "Serum-magnesium GWAS with multiple studies and replicated loci."
+    source_labels:
+      - "magnesium measurement"
+    match_ids:
+      - "EFO_0004845"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "EFO_0007017"
+    label: "Peanut allergy"
+    category: "immune"
+    trait_group: "food_nutrition"
+    reliability_flag: "low"
+    rationale: "Food-allergy GWAS are small and the Catalog includes parental-genotype-effect rows; most peanut-allergy rows do not publish a risk allele."
+    source_labels:
+      - "peanut allergy measurement"
+    match_ids:
+      - "EFO_0007017"
+    legacy_ids: []
+    effect_size_unit_default: "OR"
+
+  - efo_id: "EFO_0007019"
+    label: "Milk allergy"
+    category: "immune"
+    trait_group: "food_nutrition"
+    reliability_flag: "low"
+    rationale: "Very small food-allergy GWAS; all milk-allergy rows in this release lack a published risk allele and are therefore not emitted by the known-allele filter."
+    source_labels:
+      - "milk allergy measurement"
+    match_ids:
+      - "EFO_0007019"
+    legacy_ids: []
+    effect_size_unit_default: "OR"
+
+  - efo_id: "EFO_0007018"
+    label: "Egg allergy"
+    category: "immune"
+    trait_group: "food_nutrition"
+    reliability_flag: "low"
+    rationale: "Very small food-allergy GWAS; the Catalog includes parental-genotype-effect rows and few known risk alleles."
+    source_labels:
+      - "egg allergy measurement"
+    match_ids:
+      - "EFO_0007018"
+    legacy_ids: []
+    effect_size_unit_default: "OR"
+
+  - efo_id: "GO_0007608"
+    label: "Smell sensitivity / odor perception"
+    category: "sensory"
+    trait_group: "food_nutrition"
+    reliability_flag: "low"
+    rationale: "The 2026-11-02 Catalog has no malt- or apple-specific smell-sensitivity term; generic sensory perception of smell (GO_0007608) is used as the closest proxy."
+    source_labels:
+      - "sensory perception of smell"
+      - "Sense of smell"
+      - "Odorant perception"
+      - "Odor identification"
+    match_ids:
+      - "GO_0007608"
+    legacy_ids: []
+    effect_size_unit_default: "mixed"
+
+  - efo_id: "EFO_0010810"
+    label: "Protein intake"
+    category: "metabolism"
+    trait_group: "food_nutrition"
+    reliability_flag: "medium"
+    rationale: "Dietary intake trait; the Catalog includes both direct protein-intake rows and large multi-trait dietary models."
+    source_labels:
+      - "protein intake measurement"
+    match_ids:
+      - "EFO_0010810"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "EFO_0010811"
+    label: "Carbohydrate intake"
+    category: "metabolism"
+    trait_group: "food_nutrition"
+    reliability_flag: "medium"
+    rationale: "Dietary intake trait with moderate sample sizes and multi-trait dietary annotations."
+    source_labels:
+      - "carbohydrate intake measurement"
+    match_ids:
+      - "EFO_0010811"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "EFO_0010809"
+    label: "Fat intake"
+    category: "metabolism"
+    trait_group: "food_nutrition"
+    reliability_flag: "medium"
+    rationale: "Dietary fat intake; both the general and total-fat-intake Catalog terms are included."
+    source_labels:
+      - "fat intake measurement"
+      - "total fat intake measurement"
+    match_ids:
+      - "EFO_0010809"
+      - "EFO_0007678"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "EFO_0006947"
+    label: "Red wine affinity"
+    category: "metabolism"
+    trait_group: "food_nutrition"
+    reliability_flag: "low"
+    rationale: "Small food-liking GWAS; included as a consumer-preference phenotype, not a clinical exposure."
+    source_labels:
+      - "red wine liking measurement"
+    match_ids:
+      - "EFO_0006947"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "EFO_0006948"
+    label: "White wine affinity"
+    category: "metabolism"
+    trait_group: "food_nutrition"
+    reliability_flag: "low"
+    rationale: "Small food-liking GWAS; included as a consumer-preference phenotype, not a clinical exposure."
+    source_labels:
+      - "white wine liking measurement"
+    match_ids:
+      - "EFO_0006948"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "EFO_0010091"
+    label: "Tea consumption"
+    category: "metabolism"
+    trait_group: "food_nutrition"
+    reliability_flag: "medium"
+    rationale: "Common dietary behaviour with several independent GWAS. Coffee/tea mixtures, colorectal-cancer interactions and urate interactions are excluded so the trait remains tea-specific and non-disease."
+    source_labels:
+      - "Tea consumption"
+      - "Tea intake (UKB data field 1488)"
+      - "Caffeine consumption from tea"
+      - "Green tea consumption"
+    match_ids:
+      - "EFO_0010091"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+    catalog_trait_patterns:
+      - '^Tea consumption$'
+      - '^Tea intake'
+      - '^Caffeine consumption from tea$'
+      - '^Green tea consumption$'
+
+  - efo_id: "EFO_0010156"
+    label: "Sweet taste preference / sucrose liking"
+    category: "sensory"
+    trait_group: "food_nutrition"
+    reliability_flag: "medium"
+    rationale: "Taste-preference trait with a small but consistent GWAS literature. Sweet food liking, sweet taste preference and sucrose liking are combined as closely related measurements."
+    source_labels:
+      - "Sweet food liking"
+      - "Sweet taste preference"
+      - "Sucrose liking"
+    match_ids:
+      - "EFO_0010156"
+      - "EFO_0010157"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+    catalog_trait_patterns:
+      - '^Sweet food liking$'
+      - '^Sweet taste preference$'
+      - '^Sucrose liking$'
+
+  - efo_id: "EFO_0010155"
+    label: "Food liking / taste preference (broad)"
+    category: "sensory"
+    trait_group: "food_nutrition"
+    reliability_flag: "low"
+    rationale: "Broad food-liking panel covering spicy, savoury, sweet, bitter, seafood, vegetable and beverage preferences. High consumer interest, but this release has only one supporting PubMed record, so it is deliberately low reliability."
+    source_labels:
+      - "Spicy food liking"
+      - "Coriander liking"
+      - "F-chocolate/coffee liking (derived food-liking factor)"
+      - "F-fruit liking (derived food-liking factor)"
+      - "F-strong vegetable liking (derived food-liking factor)"
+      - "F-seafood liking (derived food-liking factor)"
+    match_ids:
+      - "EFO_0010155"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+    catalog_trait_patterns:
+      - 'liking'
+
+  - efo_id: "EFO_0008111"
+    label: "Fruit, vegetable and plant-based diet"
+    category: "metabolism"
+    trait_group: "food_nutrition"
+    reliability_flag: "medium"
+    rationale: "Dietary intake pattern with consumer relevance. Only fruit, vegetable, dried-fruit and plant-based/vegetarian labels are retained; disease-interaction, biomarker-interaction and broad dietary-pattern rows are filtered out."
+    source_labels:
+      - "Fresh fruit consumption"
+      - "Fruit intake (standard GWA)"
+      - "Raw vegetable consumption"
+      - "Cooked vegetables consumption"
+      - "Vegetable consumption"
+      - "Vegetable intake (standard GWA)"
+      - "Dried fruit consumption"
+      - "Vegetarianism"
+      - "Highly plant-based diet"
+    match_ids:
+      - "EFO_0008111"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+    catalog_trait_patterns:
+      - '^Fresh fruit consumption$'
+      - '^Fruit intake \((standard|weighted) GWA\)$'
+      - '^Raw vegetable consumption$'
+      - '^Cooked vegetables consumption$'
+      - '^Vegetable consumption$'
+      - '^Vegetable intake \(standard GWA\)$'
+      - '^Dried fruit consumption$'
+      - '^Vegetarianism$'
+      - '^Highly plant-based diet$'
+
+  # -------------------------------------------------------------------------
+  # Expansion round: Body Composition & Fitness
+  # -------------------------------------------------------------------------
+  - efo_id: "EFO_0007800"
+    label: "Body fat percentage"
+    category: "metabolism"
+    trait_group: "body_fitness"
+    reliability_flag: "high"
+    rationale: "Well-powered anthropometric trait with multiple large GWAS and consumer relevance."
+    source_labels:
+      - "body fat percentage"
+    match_ids:
+      - "EFO_0007800"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "EFO_0004995"
+    label: "Lean body mass"
+    category: "metabolism"
+    trait_group: "body_fitness"
+    reliability_flag: "high"
+    rationale: "Large body-composition GWAS; appendicular lean mass is included as a closely related measurement."
+    source_labels:
+      - "lean body mass"
+      - "appendicular lean mass"
+    match_ids:
+      - "EFO_0004995"
+      - "EFO_0004980"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "EFO_0004887"
+    label: "Endurance / VO2max"
+    category: "metabolism"
+    trait_group: "body_fitness"
+    reliability_flag: "medium"
+    rationale: "Cardiorespiratory-fitness phenotype; maximal oxygen uptake and athletic endurance are combined as related measures."
+    source_labels:
+      - "maximal oxygen uptake measurement"
+      - "athletic endurance measurement"
+    match_ids:
+      - "EFO_0004887"
+      - "EFO_0007818"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "EFO_0006941"
+    label: "Muscular strength / grip strength"
+    category: "metabolism"
+    trait_group: "body_fitness"
+    reliability_flag: "high"
+    rationale: "Grip strength is the best-powered available proxy for muscular strength; foot muscle strength is included as a secondary measure."
+    source_labels:
+      - "grip strength measurement"
+      - "foot muscle strength trait"
+    match_ids:
+      - "EFO_0006941"
+      - "OBA_2050194"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "EFO_0009185"
+    label: "Heart rate recovery"
+    category: "metabolism"
+    trait_group: "body_fitness"
+    reliability_flag: "medium"
+    rationale: "Exercise-recovery phenotype with a modest number of studies and PubMed records."
+    source_labels:
+      - "heart rate response to recovery post exercise"
+    match_ids:
+      - "EFO_0009185"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "EFO_0008002"
+    label: "Habitual physical activity"
+    category: "behavior"
+    trait_group: "body_fitness"
+    reliability_flag: "high"
+    rationale: "Physical-activity measurement with very large GWAS; the broader physical-activity term is included as a related measure."
+    source_labels:
+      - "physical activity measurement"
+      - "physical activity"
+    match_ids:
+      - "EFO_0008002"
+      - "EFO_0003940"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "EFO_0006928"
+    label: "Motion sickness"
+    category: "sensory"
+    trait_group: "body_fitness"
+    reliability_flag: "medium"
+    rationale: "Well-defined sensory/neurological trait with a small but replicated GWAS."
+    source_labels:
+      - "motion sickness"
+    match_ids:
+      - "EFO_0006928"
+    legacy_ids: []
+    effect_size_unit_default: "mixed"
+
+  - efo_id: "HP_0000975"
+    label: "Excessive sweating / hyperhidrosis"
+    category: "appearance"
+    trait_group: "body_fitness"
+    reliability_flag: "low"
+    rationale: "Very few Catalog associations; retained as a low-evidence consumer trait."
+    source_labels:
+      - "Hyperhidrosis"
+      - "Excessive sweating"
+    match_ids:
+      - "HP_0000975"
+    legacy_ids: []
+    effect_size_unit_default: "OR"
+
+  - efo_id: "EFO_0004279"
+    label: "Tanning / skin response to sun"
+    category: "appearance"
+    trait_group: "body_fitness"
+    reliability_flag: "medium"
+    rationale: "Suntan and ease-of-tanning phenotypes are combined; the latter is annotated with skin sensitivity to sun."
+    source_labels:
+      - "Tanning"
+      - "suntan"
+      - "Ease of skin tanning"
+    match_ids:
+      - "EFO_0004279"
+      - "MONDO_0005434"
+    legacy_ids: []
+    effect_size_unit_default: "mixed"
+
+  - efo_id: "EFO_0008003"
+    label: "Heart rate variability"
+    category: "metabolism"
+    trait_group: "body_fitness"
+    reliability_flag: "medium"
+    rationale: "Cardiac autonomic fitness/recovery trait with several independent GWAS. Antipsychotic QTc rows annotated with the same ontology ID are filtered out."
+    source_labels:
+      - "Heart rate variability traits (SDNN)"
+      - "Heart rate variability traits (RMSSD)"
+      - "Heart rate variability (root mean square of successive differences)"
+      - "Heart rate variability (standard deviation of normal-to-normal intervals)"
+    match_ids:
+      - "EFO_0008003"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+    catalog_trait_patterns:
+      - '^Heart rate variability'
+
+  - efo_id: "OBA_1000869"
+    label: "Walking pace / gait speed"
+    category: "metabolism"
+    trait_group: "body_fitness"
+    reliability_flag: "medium"
+    rationale: "Physical-function trait with several GWAS studies; walking pace and related gait-speed measures are combined. This is a functional measure, not a disease outcome."
+    source_labels:
+      - "Walking pace"
+      - "Gait speed in old age"
+      - "Tandem gait"
+      - "Gait rhythm"
+      - "Gait variability"
+    match_ids:
+      - "OBA_1000869"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+    catalog_trait_patterns:
+      - '^Walking pace$'
+      - '^Gait speed in old age$'
+      - '^Tandem gait$'
+      - '^Gait rhythm$'
+      - '^Gait variability$'
+
+  - efo_id: "EFO_0007828"
+    label: "Daytime napping"
+    category: "behavior"
+    trait_group: "body_fitness"
+    reliability_flag: "medium"
+    rationale: "Common sleep behaviour with large GWAS; daytime nap and daytime sleep phenotypes are combined."
+    source_labels:
+      - "Daytime nap"
+      - "Daytime sleep phenotypes"
+    match_ids:
+      - "EFO_0007828"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+    catalog_trait_patterns:
+      - '^Daytime nap$'
+      - '^Daytime sleep phenotypes$'
+
+  # -------------------------------------------------------------------------
+  # Expansion round: Reproductive & Hormonal
+  # -------------------------------------------------------------------------
+  - efo_id: "EFO_0009101"
+    label: "Age at first birth"
+    category: "behavior"
+    trait_group: "reproductive_hormonal"
+    reliability_flag: "medium"
+    rationale: "Reproductive-life-history trait with several GWAS. The pleiotropy row involving uterine leiomyomata is filtered out to keep the trait non-disease."
+    source_labels:
+      - "Age at first birth"
+    match_ids:
+      - "EFO_0009101"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+    catalog_trait_patterns:
+      - '^Age at first birth$'
+
+  - efo_id: "EFO_0005677"
+    label: "Puberty onset / timing"
+    category: "metabolism"
+    trait_group: "reproductive_hormonal"
+    reliability_flag: "medium"
+    rationale: "Developmental timing trait with multiple GWAS. Male puberty timing, Tanner-stage transitions and generic puberty onset are combined; disease terms such as central precocious puberty are not used."
+    source_labels:
+      - "Male puberty timing (age at voice breaking MTAG)"
+      - "Male puberty timing (late vs. average onset facial hair)"
+      - "Tanner 3 to Tanner 4 pubertal stage transition (joint longitudinal BMI and survival model)"
+      - "Puberty onset"
+      - "Puberty onset (breast development)"
+    match_ids:
+      - "EFO_0005677"
+    legacy_ids: []
+    effect_size_unit_default: "mixed"
+    catalog_trait_patterns:
+      - '^Male puberty timing'
+      - '^Puberty onset'
+      - '^Tanner'
+
+  - efo_id: "EFO_0004703"
+    label: "Age at menarche"
+    category: "metabolism"
+    trait_group: "reproductive_hormonal"
+    reliability_flag: "high"
+    rationale: "Well-powered reproductive-development trait with many independent studies. Disease-interaction, pleiotropy and bone-density rows are filtered out."
+    source_labels:
+      - "Age at menarche"
+      - "Menarche (age at onset)"
+      - "Early age at menarche"
+      - "How old were you when you had your first menstrual period? (inv-normal transformed)"
+    match_ids:
+      - "EFO_0004703"
+    legacy_ids: []
+    effect_size_unit_default: "mixed"
+    catalog_trait_patterns:
+      - '^Age at menarche$'
+      - '^Menarche \(age at onset\)$'
+      - '^Early age at menarche$'
+      - '^How old were you when you had your first menstrual period'
+
+  - efo_id: "EFO_0004704"
+    label: "Age at menopause"
+    category: "metabolism"
+    trait_group: "reproductive_hormonal"
+    reliability_flag: "high"
+    rationale: "Well-powered reproductive-aging trait with multiple GWAS. Pleiotropy, bone-geometry and broad aging rows are filtered out."
+    source_labels:
+      - "Age at menopause"
+      - "Menopause (age at onset)"
+      - "Age at natural menopause"
+    match_ids:
+      - "EFO_0004704"
+    legacy_ids: []
+    effect_size_unit_default: "mixed"
+    catalog_trait_patterns:
+      - '^Age at menopause$'
+      - '^Menopause \(age at onset\)$'
+      - '^Age at natural menopause$'
+
+  - efo_id: "EFO_0004908"
+    label: "Testosterone levels"
+    category: "metabolism"
+    trait_group: "reproductive_hormonal"
+    reliability_flag: "high"
+    rationale: "Hormone biomarker with very large GWAS. Pure testosterone measures are retained; low-testosterone condition rows, PCOS rows and lifestyle/biomarker interaction rows are filtered out."
+    source_labels:
+      - "Testosterone levels"
+      - "Total testosterone levels"
+      - "Bioavailable testosterone levels"
+      - "Free testosterone levels"
+      - "Testosterone levels in postmenopausal women"
+      - "Testosterone levels in premenopausal women"
+    match_ids:
+      - "EFO_0004908"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+    catalog_trait_patterns:
+      - '^Testosterone levels$'
+      - '^Testosterone levels in (postmenopausal|premenopausal) women$'
+      - '^Testosterone levels \(UKB data field 30850\)$'
+      - '^Total testosterone levels$'
+      - '^Bioavailable testosterone levels$'
+      - '^Free testosterone levels$'
+      - '^Androgen levels$'
+      - '^Testosterone to estradiol ratio$'
+      - '^Testosterone sulfate levels$'
+      - '^Sex hormone levels$'
+      - '^Hormone measurements$'
+
+  - efo_id: "EFO_0004696"
+    label: "Sex hormone-binding globulin (SHBG) levels"
+    category: "metabolism"
+    trait_group: "reproductive_hormonal"
+    reliability_flag: "high"
+    rationale: "Large hormone-binding-protein GWAS. Pure SHBG measures are retained; bone-density, metabolic-biomarker, diabetes, PCOS and lifestyle-interaction rows are filtered out."
+    source_labels:
+      - "Sex hormone-binding globulin levels"
+      - "Sex hormone-binding globulin levels adjusted for BMI"
+      - "Sex hormone-binding globulin levels in postmenopausal women"
+      - "Sex hormone-binding globulin levels in premenopausal women"
+      - "SHBG protein levels"
+      - "Serum levels of protein SHBG"
+      - "SHBG plasma levels"
+    match_ids:
+      - "EFO_0004696"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+    catalog_trait_patterns:
+      - '^Sex hormone-binding globulin levels$'
+      - '^Sex hormone-binding globulin levels adjusted for BMI$'
+      - '^Sex hormone-binding globulin levels in (postmenopausal|premenopausal) women$'
+      - '^SHBG protein levels$'
+      - '^Serum levels of protein SHBG$'
+      - '^SHBG plasma levels$'
+      - '^Sex hormone levels$'
+      - '^Hormone measurements$'
+
+  # -------------------------------------------------------------------------
+  # Expansion round: Appearance
+  # -------------------------------------------------------------------------
+  - efo_id: "OBA_2050112"
+    label: "Beard thickness"
+    category: "appearance"
+    trait_group: "appearance"
+    reliability_flag: "low"
+    rationale: "Small facial-hair GWAS; most rows do not publish a risk allele, so only a handful of associations survive the known-allele filter."
+    source_labels:
+      - "Beard thickness"
+    match_ids:
+      - "OBA_2050112"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "HP_0009762"
+    label: "Facial wrinkles"
+    category: "appearance"
+    trait_group: "appearance"
+    reliability_flag: "medium"
+    rationale: "Visible ageing trait with a small number of studies; the HP facial-wrinkling term is the closest Catalog annotation."
+    source_labels:
+      - "Facial wrinkles"
+    match_ids:
+      - "HP_0009762"
+    legacy_ids: []
+    effect_size_unit_default: "mixed"
+
+  - efo_id: "OBA_0002128"
+    label: "Sagging eyelids"
+    category: "appearance"
+    trait_group: "appearance"
+    reliability_flag: "medium"
+    rationale: "The Catalog annotates upper-eyelid sagging severity with the OBA eyelid-functionality term."
+    source_labels:
+      - "Upper eyelid sagging severity"
+    match_ids:
+      - "OBA_0002128"
+    legacy_ids: []
+    effect_size_unit_default: "mixed"
+
+  - efo_id: "OBA_VT0002092"
+    label: "Double eyelids / eyelid morphology (proxy)"
+    category: "appearance"
+    trait_group: "appearance"
+    reliability_flag: "low"
+    rationale: "Only two rows are explicitly labelled double-edged eyelids; the broader eye-morphology term is used as a documented proxy and includes upper-eyelid morphology rows."
+    source_labels:
+      - "Double-edged eyelids"
+      - "Upper eyelid morphology"
+    match_ids:
+      - "OBA_VT0002092"
+    legacy_ids: []
+    effect_size_unit_default: "mixed"
+
+  - efo_id: "OBA_1000025"
+    label: "Breast size"
+    category: "appearance"
+    trait_group: "appearance"
+    reliability_flag: "medium"
+    rationale: "Consumer-relevant anthropometric trait with a modest GWAS; risk alleles are available for a subset of rows."
+    source_labels:
+      - "Breast size"
+    match_ids:
+      - "OBA_1000025"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "OBA_0003493"
+    label: "Hair texture (curly vs straight)"
+    category: "appearance"
+    trait_group: "appearance"
+    reliability_flag: "medium"
+    rationale: "Hair-shape and hair-morphology terms are combined; the Catalog includes explicit curly-vs-straight annotations."
+    source_labels:
+      - "Hair shape"
+      - "Scalp hair shape"
+      - "Curly vs straight hair"
+      - "Straight vs curly hair"
+      - "Hair morphology"
+    match_ids:
+      - "OBA_0003493"
+      - "EFO_0005038"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "OBA_VT0003743"
+    label: "Facial morphology"
+    category: "appearance"
+    trait_group: "appearance"
+    reliability_flag: "medium"
+    rationale: "Consumer-relevant facial-shape trait with a large 3D-morphology GWAS. Only facial-morphology factor, segment and multitrait labels are retained; disease endophenotype and profile-nasal labels are filtered out."
+    source_labels:
+      - "Facial morphology"
+      - "Facial morphology (factor 19)"
+      - "Facial morphology (segment 2)"
+      - "Facial morphology (multitrait analysis)"
+    match_ids:
+      - "OBA_VT0003743"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+    catalog_trait_patterns:
+      - '^Facial morphology$'
+      - '^Facial morphology \(factor'
+      - '^Facial morphology \(segment'
+      - '^Facial morphology \(multitrait'
+
+  # -------------------------------------------------------------------------
+  # Expansion round: Cognition
+  # -------------------------------------------------------------------------
+  - efo_id: "EFO_0004875"
+    label: "Mathematical ability"
+    category: "cognition"
+    trait_group: "cognition"
+    reliability_flag: "high"
+    rationale: "Cognitive trait with a very large number of Catalog associations, mostly known risk alleles."
+    source_labels:
+      - "Mathematical ability"
+    match_ids:
+      - "EFO_0004875"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "EFO_0005300"
+    label: "Word reading ability / reading"
+    category: "cognition"
+    trait_group: "cognition"
+    reliability_flag: "high"
+    rationale: "Reading and spelling phenotypes have multiple well-powered GWAS; word reading is the primary term and broader reading terms are included."
+    source_labels:
+      - "Word reading"
+      - "Reading and spelling"
+      - "Reading"
+    match_ids:
+      - "EFO_0005300"
+      - "EFO_0005301"
+      - "EFO_0005229"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "EFO_0004874"
+    label: "Memory performance"
+    category: "cognition"
+    trait_group: "cognition"
+    reliability_flag: "high"
+    rationale: "Large cognitive-aging GWAS; the Catalog has many memory-performance associations across cohorts."
+    source_labels:
+      - "Memory performance"
+    match_ids:
+      - "EFO_0004874"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "EFO_0005035"
+    label: "Hippocampal volume"
+    category: "cognition"
+    trait_group: "cognition"
+    reliability_flag: "high"
+    rationale: "Well-powered neuroimaging trait with multiple studies and PubMed records."
+    source_labels:
+      - "Hippocampal volume"
+    match_ids:
+      - "EFO_0005035"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+
+  - efo_id: "EFO_0007869"
+    label: "Wellbeing / life satisfaction"
+    category: "behavior"
+    trait_group: "cognition"
+    reliability_flag: "medium"
+    rationale: "Large social-science GWAS with direct consumer interest. Positive-wellbeing, life-satisfaction and happiness labels are retained; tinnitus, depression, alcohol, healthcare-cost and socioeconomic-conditioned rows are filtered out."
+    source_labels:
+      - "Subjective well-being"
+      - "Life satisfaction"
+      - "Positive affect"
+      - "Well-being spectrum (multivariate analysis)"
+      - "Eudaimonic well-being"
+    match_ids:
+      - "EFO_0007869"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+    catalog_trait_patterns:
+      - '^Subjective well-being'
+      - '^Well-being spectrum'
+      - '^Positive affect$'
+      - '^Life satisfaction$'
+      - '^Eudaimonic well-being$'
+      - '^Hedonic well-being$'
+      - '^Pure happiness$'
+      - '^Pure meaning in life$'
+      - '^Wellbeing index$'
+      - '^Monozygotic twin difference score for wellbeing$'
+
+  - efo_id: "EFO_0008393"
+    label: "Reaction time"
+    category: "cognition"
+    trait_group: "cognition"
+    reliability_flag: "medium"
+    rationale: "Cognitive-processing-speed trait with several GWAS. Pure reaction-time labels are retained; baseline cognitive-function and disease-biomarker-adjusted rows are filtered out."
+    source_labels:
+      - "Reaction time"
+      - "Reaction time (baseline)"
+      - "Reaction time (standard GWA)"
+      - "Go reaction time variability"
+      - "Stop signal reaction time"
+      - "Mean reaction time"
+    match_ids:
+      - "EFO_0008393"
+    legacy_ids: []
+    effect_size_unit_default: "beta"
+    catalog_trait_patterns:
+      - '^Reaction time$'
+      - '^Reaction time \(baseline\)$'
+      - '^Reaction time \(standard GWA\)$'
+      - '^Reaction time \(weighted GWA\)$'
+      - '^Go reaction time variability$'
+      - '^Stop signal reaction time$'
+      - '^Mean reaction time$'
+      - '^Mean go reaction time$'
+
+  # -------------------------------------------------------------------------
+  # Expansion round: Political / Social Preference (CAUTION)
+  # -------------------------------------------------------------------------
+  # Current GWAS findings for political traits are underpowered, effect sizes
+  # are tiny, and individual SNP predictive power is near zero.  These traits
+  # are included for completeness of the D2C catalog, not because they are
+  # actionable.  See docs/trait_notes.md and the README caution section.
+  - efo_id: "EFO_0004827"
+    label: "Economic and social preference (political preferences)"
+    category: "social"
+    trait_group: "political"
+    reliability_flag: "caution"
+    rationale: "Included for catalog completeness only. The key GWAS (PMID 24569950) reports p-values around 5e-6 with unavailable risk alleles, and the PNAS analysis (PMID 22566634) concluded these studies are underpowered. Individual SNP predictive power is near zero; not actionable."
+    source_labels:
+      - "economic and social preference"
+      - "Economic and political preferences"
+      - "Economic and political preferences (environmentalism)"
+      - "Economic and political preferences (fairness)"
+      - "Economic and political preferences (feminism/equality)"
+      - "Economic and political preferences (immigration/crime)"
+      - "Economic and political preferences (time)"
+      - "Political ideology"
+    match_ids:
+      - "EFO_0004827"
+    legacy_ids: []
+    sub_traits:
+      - "Political ideology (PMID 24569950)"
+      - "Economic and political preferences (environmentalism)"
+      - "Economic and political preferences (fairness)"
+      - "Economic and political preferences (feminism/equality)"
+      - "Economic and political preferences (immigration/crime)"
+      - "Economic and political preferences (time)"
+    effect_size_unit_default: "beta"
+    allow_unknown_risk_allele: true

@@ -1,0 +1,78 @@
+efo_id,label,category,match_ids,trait_patterns
+EFO_0009764,Eye colour measurement,appearance,EFO_0009764|EFO_0003949,
+EFO_0003924,Hair colour,appearance,EFO_0003924|OBA_0002313,
+OBA_VT0002095,Skin pigmentation,appearance,OBA_VT0002095,
+EFO_0011015,Educational attainment,cognition,EFO_0011015|EFO_0004784,
+OBA_VT0001253,Height,appearance,OBA_VT0001253,
+EFO_0004340,Body mass index (BMI),metabolism,EFO_0004340,
+EFO_0004343,Waist-hip ratio,metabolism,EFO_0004343|EFO_0007788,
+EFO_0004330,Caffeine / coffee consumption,metabolism,EFO_0004330|EFO_0006781,
+EFO_0004329,Alcohol consumption,metabolism,EFO_0004329|OBA_1000840|EFO_0009113|EFO_0007645,
+MONDO_0008575,Nicotine dependence / smoking behaviour,behavior,MONDO_0008575|EFO_0004318|EFO_0006527|EFO_0006525|EFO_0006526|EFO_0005670,
+EFO_0008328,Chronotype / morning-evening preference,behavior,EFO_0008328,
+OBA_2040171,Sleep duration,behavior,OBA_2040171,
+MONDO_0005277,Migraine,sensory,MONDO_0005277,
+MONDO_0100345,Lactose intolerance / lactase persistence,metabolism,MONDO_0100345|MONDO_0006065|EFO_0010557|EFO_0010507|OBA_VT0015043,
+HP_0030790,Earwax type / cerumen type,sensory,HP_0030790|HP_0030789|HP_0030788,
+GO_0050913,Bitter taste perception / PTC tasting,sensory,GO_0050913,
+EFO_0003963,Freckling,appearance,EFO_0003963,
+EFO_0007825,Male pattern baldness / balding,appearance,EFO_0007825|MONDO_0005339|MONDO_0800201,
+EFO_0009902,Handedness,behavior,EFO_0009902|EFO_0003889,
+EFO_0007660,Neuroticism,behavior,EFO_0007660,
+EFO_0008579,Risk-taking behaviour,behavior,EFO_0008579,
+EFO_0007865,Loneliness / social interaction,behavior,EFO_0007865,
+EFO_0004337,Intelligence / cognitive performance,cognition,EFO_0004337|EFO_0008354,
+EFO_0005690,Musical aptitude,cognition,EFO_0005690,
+OBA_1000968,Vitamin D levels,metabolism,OBA_1000968|EFO_0803357,
+OBA_1000996,Vitamin A / retinol levels,metabolism,OBA_1000996|OBA_1000995,
+EFO_0004620,Vitamin B12 levels,metabolism,EFO_0004620,
+OBA_1000955,Vitamin E / tocopherol levels,metabolism,OBA_1000955|EFO_0004738|EFO_0007898|EFO_0007899,
+OBA_1001015,Folate / folic acid levels,metabolism,OBA_1001015|OBA_2045373|EFO_0800000,
+EFO_0004838,Calcium levels,metabolism,EFO_0004838,
+OBA_2050055,Iron status,metabolism,OBA_2050055|OBA_VT0001770|EFO_0004461|EFO_0004459|EFO_0006334|EFO_0006333,
+EFO_0004845,Magnesium levels,metabolism,EFO_0004845,
+EFO_0007017,Peanut allergy,immune,EFO_0007017,
+EFO_0007019,Milk allergy,immune,EFO_0007019,
+EFO_0007018,Egg allergy,immune,EFO_0007018,
+GO_0007608,Smell sensitivity / odor perception,sensory,GO_0007608,
+EFO_0010810,Protein intake,metabolism,EFO_0010810,
+EFO_0010811,Carbohydrate intake,metabolism,EFO_0010811,
+EFO_0010809,Fat intake,metabolism,EFO_0010809|EFO_0007678,
+EFO_0006947,Red wine affinity,metabolism,EFO_0006947,
+EFO_0006948,White wine affinity,metabolism,EFO_0006948,
+EFO_0010091,Tea consumption,metabolism,EFO_0010091,^Tea consumption$|^Tea intake|^Caffeine consumption from tea$|^Green tea consumption$
+EFO_0010156,Sweet taste preference / sucrose liking,sensory,EFO_0010156|EFO_0010157,^Sweet food liking$|^Sweet taste preference$|^Sucrose liking$
+EFO_0010155,Food liking / taste preference (broad),sensory,EFO_0010155,liking
+EFO_0008111,"Fruit, vegetable and plant-based diet",metabolism,EFO_0008111,^Fresh fruit consumption$|^Fruit intake \((standard|weighted) GWA\)$|^Raw vegetable consumption$|^Cooked vegetables consumption$|^Vegetable consumption$|^Vegetable intake \(standard GWA\)$|^Dried fruit consumption$|^Vegetarianism$|^Highly plant-based diet$
+EFO_0007800,Body fat percentage,metabolism,EFO_0007800,
+EFO_0004995,Lean body mass,metabolism,EFO_0004995|EFO_0004980,
+EFO_0004887,Endurance / VO2max,metabolism,EFO_0004887|EFO_0007818,
+EFO_0006941,Muscular strength / grip strength,metabolism,EFO_0006941|OBA_2050194,
+EFO_0009185,Heart rate recovery,metabolism,EFO_0009185,
+EFO_0008002,Habitual physical activity,behavior,EFO_0008002|EFO_0003940,
+EFO_0006928,Motion sickness,sensory,EFO_0006928,
+HP_0000975,Excessive sweating / hyperhidrosis,appearance,HP_0000975,
+EFO_0004279,Tanning / skin response to sun,appearance,EFO_0004279|MONDO_0005434,
+EFO_0008003,Heart rate variability,metabolism,EFO_0008003,^Heart rate variability
+OBA_1000869,Walking pace / gait speed,metabolism,OBA_1000869,^Walking pace$|^Gait speed in old age$|^Tandem gait$|^Gait rhythm$|^Gait variability$
+EFO_0007828,Daytime napping,behavior,EFO_0007828,^Daytime nap$|^Daytime sleep phenotypes$
+EFO_0009101,Age at first birth,behavior,EFO_0009101,^Age at first birth$
+EFO_0005677,Puberty onset / timing,metabolism,EFO_0005677,^Male puberty timing|^Puberty onset|^Tanner
+EFO_0004703,Age at menarche,metabolism,EFO_0004703,^Age at menarche$|^Menarche \(age at onset\)$|^Early age at menarche$|^How old were you when you had your first menstrual period
+EFO_0004704,Age at menopause,metabolism,EFO_0004704,^Age at menopause$|^Menopause \(age at onset\)$|^Age at natural menopause$
+EFO_0004908,Testosterone levels,metabolism,EFO_0004908,^Testosterone levels$|^Testosterone levels in (postmenopausal|premenopausal) women$|^Testosterone levels \(UKB data field 30850\)$|^Total testosterone levels$|^Bioavailable testosterone levels$|^Free testosterone levels$|^Androgen levels$|^Testosterone to estradiol ratio$|^Testosterone sulfate levels$|^Sex hormone levels$|^Hormone measurements$
+EFO_0004696,Sex hormone-binding globulin (SHBG) levels,metabolism,EFO_0004696,^Sex hormone-binding globulin levels$|^Sex hormone-binding globulin levels adjusted for BMI$|^Sex hormone-binding globulin levels in (postmenopausal|premenopausal) women$|^SHBG protein levels$|^Serum levels of protein SHBG$|^SHBG plasma levels$|^Sex hormone levels$|^Hormone measurements$
+OBA_2050112,Beard thickness,appearance,OBA_2050112,
+HP_0009762,Facial wrinkles,appearance,HP_0009762,
+OBA_0002128,Sagging eyelids,appearance,OBA_0002128,
+OBA_VT0002092,Double eyelids / eyelid morphology (proxy),appearance,OBA_VT0002092,
+OBA_1000025,Breast size,appearance,OBA_1000025,
+OBA_0003493,Hair texture (curly vs straight),appearance,OBA_0003493|EFO_0005038,
+OBA_VT0003743,Facial morphology,appearance,OBA_VT0003743,^Facial morphology$|^Facial morphology \(factor|^Facial morphology \(segment|^Facial morphology \(multitrait
+EFO_0004875,Mathematical ability,cognition,EFO_0004875,
+EFO_0005300,Word reading ability / reading,cognition,EFO_0005300|EFO_0005301|EFO_0005229,
+EFO_0004874,Memory performance,cognition,EFO_0004874,
+EFO_0005035,Hippocampal volume,cognition,EFO_0005035,
+EFO_0007869,Wellbeing / life satisfaction,behavior,EFO_0007869,^Subjective well-being|^Well-being spectrum|^Positive affect$|^Life satisfaction$|^Eudaimonic well-being$|^Hedonic well-being$|^Pure happiness$|^Pure meaning in life$|^Wellbeing index$|^Monozygotic twin difference score for wellbeing$
+EFO_0008393,Reaction time,cognition,EFO_0008393,^Reaction time$|^Reaction time \(baseline\)$|^Reaction time \(standard GWA\)$|^Reaction time \(weighted GWA\)$|^Go reaction time variability$|^Stop signal reaction time$|^Mean reaction time$|^Mean go reaction time$
+EFO_0004827,Economic and social preference (political preferences),social,EFO_0004827,
